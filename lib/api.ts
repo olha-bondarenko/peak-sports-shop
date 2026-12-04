@@ -1,22 +1,34 @@
 import { cacheLife } from "next/cache";
-import type { Product } from "./types";
+import type { ProductSummary } from "./types";
 
-const API_URL = 'https://dummyjson.com/products/category/sports-accessories';
+const API_URL = "https://dummyjson.com/products";
+
+const FIELDS = ["title", "description", "brand", "category", "price", "rating", "stock", "thumbnail"];
+
+export const SPORTS_CATEGORIES = [
+  "sports-accessories",
+  "mens-shoes",
+  "womens-shoes",
+  "mens-shirts",
+  "tops",
+  "mens-watches",
+  "womens-watches",
+  "sunglasses",
+];
 
 type ProductsResponse = {
-  products: Product[];
+  products: ProductSummary[];
 };
 
-export const getSportsProducts = async (): Promise<Product[]> => {
-  'use cache';
-  cacheLife('hours');
+export const getSportsProducts = async (): Promise<ProductSummary[]> => {
+  "use cache";
+  cacheLife("hours");
 
-  // limit=0 returns every product in the category; the API returns only 30 by default.
-  const response = await fetch(`${API_URL}?limit=0`);
+  const response = await fetch(`${API_URL}?limit=0&select=${FIELDS.join(",")}`);
   if (!response.ok) {
     throw new Error(`Failed to fetch products: HTTP ${response.status}`);
   }
 
   const data: ProductsResponse = await response.json();
-  return data.products;
+  return data.products.filter((product) => SPORTS_CATEGORIES.includes(product.category));
 };

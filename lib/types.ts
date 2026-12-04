@@ -43,3 +43,8 @@ export type Product = {
     thumbnail: string;
     images?: string[];
 };
+
+export type ProductSummary = Pick<
+    Product,
+    "id" | "title" | "description" | "category" | "brand" | "price" | "rating" | "stock" | "thumbnail"
+>;

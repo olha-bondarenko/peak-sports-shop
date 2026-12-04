@@ -1,11 +1,10 @@
-import type { Product } from "@/lib/types";
+import type { ProductSummary } from "@/lib/types";
 import { ProductCard } from "./ProductCard";
 
-// One full row on large screens, where the grid has 3 columns.
 const PRIORITY_IMAGE_COUNT = 3;
 
 type ProductGridProps = {
-  products: Product[];
+  products: ProductSummary[];
 };
 
 export function ProductGrid({ products }: ProductGridProps) {

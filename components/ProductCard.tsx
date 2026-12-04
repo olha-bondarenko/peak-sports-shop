@@ -1,8 +1,8 @@
 import Image from "next/image";
-import type { Product } from "@/lib/types";
+import type { ProductSummary } from "@/lib/types";
 
 type ProductCardProps = {
-  product: Product;
+  product: ProductSummary;
   isPriority?: boolean;
 };
 
